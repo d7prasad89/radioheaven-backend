@@ -2,12 +2,12 @@ package com.radioheaven.radioheaven_backend.config;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.radioheaven.radioheaven_backend.security.FirebaseAuthenticationFilter;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.annotation.web.configurers.CorsConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
@@ -16,23 +16,31 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
     private final FirebaseAuth firebaseAuth;
 
-    public SecurityConfig(FirebaseAuth firebaseAuth) {
-        this.firebaseAuth = firebaseAuth;
+    public SecurityConfig(ObjectProvider<FirebaseAuth> firebaseAuthProvider) {
+        this.firebaseAuth = firebaseAuthProvider.getIfAvailable();
     }
 
-    // Security configuration: require authentication for all endpoints except /api/public/**
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(
-                        auth -> auth
-                                .requestMatchers("/api/public/**").permitAll() // Allow unauthenticated access to public endpoints
-                                .anyRequest().authenticated() // Require authentication for any other request
-                )
+        HttpSecurity configured = http
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(CorsConfigurer::disable) // Disable CORS here; controller has @CrossOrigin where needed
-                // Register FirebaseAuthenticationFilter to validate Bearer ID tokens
-                .addFilterBefore(new FirebaseAuthenticationFilter(firebaseAuth), UsernamePasswordAuthenticationFilter.class)
-                .build();
-    }
+                .cors(cors -> cors.configurationSource(request -> {
+                    var config = new org.springframework.web.cors.CorsConfiguration();
+                    config.setAllowedOriginPatterns(java.util.List.of("*"));
+                    config.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                    config.setAllowedHeaders(java.util.List.of("*"));
+                    config.setAllowCredentials(true);
+                    return config;
+                }))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/public/**").permitAll()
+                        .requestMatchers("/actuator/health").permitAll()
+                        .anyRequest().authenticated());
 
+        if (firebaseAuth != null) {
+            configured = configured.addFilterBefore(new FirebaseAuthenticationFilter(firebaseAuth), UsernamePasswordAuthenticationFilter.class);
+        }
+
+        return configured.build();
+    }
 }

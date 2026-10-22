@@ -28,4 +28,8 @@ public class SongService {
     public Song getSongById(Long id) {
         return songRepository.findById(id).orElse(null);
     }
+
+    public void deleteSong(Long id) {
+        songRepository.deleteById(id);
+    }
 }

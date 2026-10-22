@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 public class FirebaseAuthenticationFilter extends OncePerRequestFilter {
 
-    private FirebaseAuth firebaseAuth;
+    private final FirebaseAuth firebaseAuth;
 
     public FirebaseAuthenticationFilter(FirebaseAuth firebaseAuth) {
         this.firebaseAuth = firebaseAuth;

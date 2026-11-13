@@ -18,12 +18,25 @@ public class SongDTO {
     private String artist;
     @NotBlank
     private String album;
+    private Long albumId;
     @NotNull
     private Boolean isFavorite;
     @NotNull
     private Integer lengthInSeconds;
     @NotNull
-    private String coverImageURL;// in seconds
+    private String coverImageURL;
     @NotNull
-    private String fileUrl; // URL to the song file
+    private String fileUrl;
+
+    public SongDTO(Long id, String title, String artist, String album, boolean isFavorite,
+                   int lengthInSeconds, String coverImageURL, String fileUrl) {
+        this.id = id;
+        this.title = title;
+        this.artist = artist;
+        this.album = album;
+        this.isFavorite = isFavorite;
+        this.lengthInSeconds = lengthInSeconds;
+        this.coverImageURL = coverImageURL;
+        this.fileUrl = fileUrl;
+    }
 }

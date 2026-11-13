@@ -16,6 +16,10 @@ public class SongService {
         return songRepository.findAll(Pageable.ofSize(size).withPage(page));
     }
 
+    public Page<Song> getSongsByAlbum(Long albumId, int page, int size) {
+        return songRepository.findByAlbumId(albumId, Pageable.ofSize(size).withPage(page));
+    }
+
     public Song saveSong(Song song) {
         songRepository.save(song);
         return song;

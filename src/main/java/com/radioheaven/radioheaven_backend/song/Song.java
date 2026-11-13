@@ -23,6 +23,8 @@ public class Song {
     private String title;
     private String artist;
     private String album;
+    @Column(name = "album_id")
+    private Long albumId;
     private String audioUrl;
     private String coverImageUrl;
     private boolean isFavorite;

@@ -22,9 +22,15 @@ public class Song {
     private Long id;
     private String title;
     private String artist;
+    @Column(name = "artist_id")
+    private Long artistId;
     private String album;
     @Column(name = "album_id")
     private Long albumId;
+    @Column(name = "track_number")
+    private Integer trackNumber;
+    @Column(name = "storage_key")
+    private String storageKey;
     private String audioUrl;
     private String coverImageUrl;
     private boolean isFavorite;

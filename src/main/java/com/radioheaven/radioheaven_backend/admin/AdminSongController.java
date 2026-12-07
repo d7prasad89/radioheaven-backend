@@ -28,6 +28,10 @@ public class AdminSongController {
         song.setTitle(dto.getTitle());
         song.setArtist(dto.getArtist());
         song.setAlbum(dto.getAlbum());
+        song.setAlbumId(dto.getAlbumId());
+        song.setArtistId(dto.getArtistId());
+        song.setTrackNumber(dto.getTrackNumber());
+        song.setStorageKey(dto.getStorageKey());
         song.setLengthInSeconds(dto.getLengthInSeconds());
         song.setFavorite(Boolean.TRUE.equals(dto.getIsFavorite()));
         song.setAudioUrl(dto.getFileUrl());
@@ -46,6 +50,10 @@ public class AdminSongController {
         existing.setTitle(dto.getTitle());
         existing.setArtist(dto.getArtist());
         existing.setAlbum(dto.getAlbum());
+        existing.setAlbumId(dto.getAlbumId());
+        existing.setArtistId(dto.getArtistId());
+        existing.setTrackNumber(dto.getTrackNumber());
+        existing.setStorageKey(dto.getStorageKey());
         existing.setLengthInSeconds(dto.getLengthInSeconds());
         existing.setFavorite(Boolean.TRUE.equals(dto.getIsFavorite()));
         existing.setAudioUrl(dto.getFileUrl());

@@ -89,6 +89,7 @@ public class AlbumController {
         album.setArtist(dto.getArtist());
         album.setDescription(dto.getDescription());
         album.setCoverImageUrl(dto.getCoverImageUrl());
+        album.setArtistId(dto.getArtistId());
         album.setReleaseYear(dto.getReleaseYear());
         album.setTotalTracks(dto.getTotalTracks() == null ? 0 : dto.getTotalTracks());
         album.setFeatured(Boolean.TRUE.equals(dto.getFeatured()));
@@ -111,6 +112,7 @@ public class AlbumController {
         existing.setArtist(dto.getArtist());
         existing.setDescription(dto.getDescription());
         existing.setCoverImageUrl(dto.getCoverImageUrl());
+        existing.setArtistId(dto.getArtistId());
         existing.setReleaseYear(dto.getReleaseYear());
         existing.setTotalTracks(dto.getTotalTracks() == null ? 0 : dto.getTotalTracks());
         existing.setFeatured(Boolean.TRUE.equals(dto.getFeatured()));

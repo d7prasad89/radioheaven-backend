@@ -19,6 +19,9 @@ public class SongDTO {
     @NotBlank
     private String album;
     private Long albumId;
+    private Long artistId;
+    private Integer trackNumber;
+    private String storageKey;
     @NotNull
     private Boolean isFavorite;
     @NotNull

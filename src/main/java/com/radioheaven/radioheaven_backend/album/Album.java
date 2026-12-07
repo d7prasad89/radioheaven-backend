@@ -32,6 +32,9 @@ public class Album {
     @Column(name = "cover_image_url")
     private String coverImageUrl;
 
+    @Column(name = "artist_id")
+    private Long artistId;
+
     @Column(name = "release_year")
     private Integer releaseYear;
 

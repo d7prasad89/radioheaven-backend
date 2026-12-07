@@ -29,6 +29,10 @@ public class SecurityConfig {
                     config.setAllowedOriginPatterns(java.util.List.of(
                             "http://localhost:3000",
                             "http://127.0.0.1:3000",
+                            "http://localhost:5173",
+                            "http://127.0.0.1:5173",
+                            "http://localhost:4173",
+                            "http://127.0.0.1:4173",
                             "https://*.vercel.app",
                             "https://*.netlify.app"
                     ));
@@ -38,9 +42,11 @@ public class SecurityConfig {
                     return config;
                 }))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/public/**").permitAll()
+                        .requestMatchers("/api/public/**", "/api/songs/all").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/tracks/*/playback", "/api/me/**", "/api/recommendations").authenticated()
                         .requestMatchers("/actuator/health").permitAll()
-                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").hasRole("ADMIN")
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated());
 
         if (firebaseAuth != null) {

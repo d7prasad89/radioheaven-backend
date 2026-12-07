@@ -24,6 +24,10 @@ public class AlbumService {
         return albumRepository.findById(id).orElse(null);
     }
 
+    public Page<Album> getAlbumsByArtist(Long artistId, int page, int size) {
+        return albumRepository.findByArtistId(artistId, PageRequest.of(page, size));
+    }
+
     public List<Album> getFeaturedAlbums() {
         return albumRepository.findAll().stream()
                 .filter(Album::isFeatured)

@@ -23,6 +23,8 @@ public class AlbumDTO {
 
     private String coverImageUrl;
 
+    private Long artistId;
+
     @NotNull
     private Integer releaseYear;
 

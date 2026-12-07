@@ -1,6 +1,7 @@
 package com.radioheaven.radioheaven_backend.song;
 
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,8 +19,8 @@ public class SongController {
         this.songService = songService;
     }
 
-    @RequestMapping("/all")
-    ResponseEntity<List<SongDTO>> getSongs() {
+    @GetMapping("/all")
+    public ResponseEntity<List<SongDTO>> getSongs() {
         var songList = songService.getSongs(0, 10).getContent();
         if(songList.isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -52,7 +53,10 @@ public class SongController {
         song.setTitle(songDTO.getTitle());
         song.setArtist(songDTO.getArtist());
         song.setAlbum(songDTO.getAlbum());
-        song.setArtist(songDTO.getArtist());
+        song.setAlbumId(songDTO.getAlbumId());
+        song.setArtistId(songDTO.getArtistId());
+        song.setTrackNumber(songDTO.getTrackNumber());
+        song.setStorageKey(songDTO.getStorageKey());
         song.setLengthInSeconds(songDTO.getLengthInSeconds());
         song.setFavorite(songDTO.getIsFavorite());
         song.setAudioUrl(songDTO.getFileUrl());
@@ -76,7 +80,10 @@ public class SongController {
         song.setTitle(songDTO.getTitle());
         song.setArtist(songDTO.getArtist());
         song.setAlbum(songDTO.getAlbum());
-        song.setArtist(songDTO.getArtist());
+        song.setAlbumId(songDTO.getAlbumId());
+        song.setArtistId(songDTO.getArtistId());
+        song.setTrackNumber(songDTO.getTrackNumber());
+        song.setStorageKey(songDTO.getStorageKey());
         song.setLengthInSeconds(songDTO.getLengthInSeconds());
         song.setFavorite(songDTO.getIsFavorite());
         song.setAudioUrl(songDTO.getFileUrl());

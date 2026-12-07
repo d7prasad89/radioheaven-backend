@@ -14,6 +14,21 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    public Optional<User> findByFirebaseUid(String firebaseUid) {
+        return userRepository.findByFirebaseUid(firebaseUid);
+    }
+
+    public User getOrCreateByUid(String firebaseUid) {
+        return userRepository.findByFirebaseUid(firebaseUid).orElseGet(() -> {
+            User user = new User();
+            user.setFirebaseUid(firebaseUid);
+            user.setEmail(firebaseUid + "@firebase.local");
+            user.setDisplayName(firebaseUid);
+            user.setRole(UserRole.USER);
+            return userRepository.save(user);
+        });
+    }
+
     public User getOrCreateUser(FirebaseToken firebaseToken) {
         String email = firebaseToken.getEmail();
         String firebaseUid = firebaseToken.getUid();

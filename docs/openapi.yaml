@@ -14,6 +14,8 @@ tags:
 - name: Album API
   description: Public album catalog and admin album management for the React music
     tab
+- name: Admin Storage API
+  description: Secure presigned uploads to Cloudflare R2
 - name: Track API
   description: Public track catalog for music and player clients
 - name: Playback API
@@ -444,6 +446,27 @@ paths:
       responses:
         '200':
           description: OK
+  /api/admin/uploads/presigned:
+    post:
+      tags:
+      - Admin Storage API
+      summary: Create an audio upload URL
+      operationId: createUploadUrl
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PresignedUploadRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PresignedUploadResponse'
+      security:
+      - bearerAuth: []
   /api/admin/songs:
     post:
       tags:
@@ -1452,6 +1475,36 @@ components:
         createdAt:
           type: string
           format: date-time
+    PresignedUploadRequest:
+      type: object
+      properties:
+        fileName:
+          type: string
+          minLength: 1
+        contentType:
+          type: string
+          minLength: 1
+        contentLength:
+          type: integer
+          format: int64
+      required:
+      - contentLength
+      - contentType
+      - fileName
+    PresignedUploadResponse:
+      type: object
+      properties:
+        uploadUrl:
+          type: string
+        objectKey:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+        requiredHeaders:
+          type: object
+          additionalProperties:
+            type: string
     PlaybackDTO:
       type: object
       properties:
@@ -1492,28 +1545,28 @@ components:
     PageTrackDTO:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         size:
           type: integer
           format: int32
-        content:
-          type: array
-          items:
-            $ref: '#/components/schemas/TrackDTO'
         number:
           type: integer
           format: int32
-        sort:
-          $ref: '#/components/schemas/SortObject'
         first:
           type: boolean
         last:
           type: boolean
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrackDTO'
+        sort:
+          $ref: '#/components/schemas/SortObject'
         numberOfElements:
           type: integer
           format: int32
@@ -1551,28 +1604,28 @@ components:
     PageSermon:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         size:
           type: integer
           format: int32
-        content:
-          type: array
-          items:
-            $ref: '#/components/schemas/Sermon'
         number:
           type: integer
           format: int32
-        sort:
-          $ref: '#/components/schemas/SortObject'
         first:
           type: boolean
         last:
           type: boolean
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sermon'
+        sort:
+          $ref: '#/components/schemas/SortObject'
         numberOfElements:
           type: integer
           format: int32
@@ -1606,28 +1659,28 @@ components:
     PageArtist:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         size:
           type: integer
           format: int32
-        content:
-          type: array
-          items:
-            $ref: '#/components/schemas/Artist'
         number:
           type: integer
           format: int32
-        sort:
-          $ref: '#/components/schemas/SortObject'
         first:
           type: boolean
         last:
           type: boolean
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Artist'
+        sort:
+          $ref: '#/components/schemas/SortObject'
         numberOfElements:
           type: integer
           format: int32
@@ -1638,28 +1691,28 @@ components:
     PageAlbum:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         size:
           type: integer
           format: int32
-        content:
-          type: array
-          items:
-            $ref: '#/components/schemas/Album'
         number:
           type: integer
           format: int32
-        sort:
-          $ref: '#/components/schemas/SortObject'
         first:
           type: boolean
         last:
           type: boolean
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Album'
+        sort:
+          $ref: '#/components/schemas/SortObject'
         numberOfElements:
           type: integer
           format: int32
@@ -1692,28 +1745,28 @@ components:
     PageListeningHistory:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         size:
           type: integer
           format: int32
-        content:
-          type: array
-          items:
-            $ref: '#/components/schemas/ListeningHistory'
         number:
           type: integer
           format: int32
-        sort:
-          $ref: '#/components/schemas/SortObject'
         first:
           type: boolean
         last:
           type: boolean
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListeningHistory'
+        sort:
+          $ref: '#/components/schemas/SortObject'
         numberOfElements:
           type: integer
           format: int32

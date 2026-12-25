@@ -26,13 +26,19 @@ public class AuthController {
     }
 
     @PostMapping("/public/auth/login")
-    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) throws FirebaseAuthException {
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         if (firebaseAuth == null) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .body(new LoginResponse(null, null, null, "AUTH_DISABLED"));
         }
 
-        FirebaseToken firebaseToken = firebaseAuth.verifyIdToken(request.token());
+        FirebaseToken firebaseToken;
+        try {
+            firebaseToken = firebaseAuth.verifyIdToken(request.token());
+        } catch (FirebaseAuthException exception) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new LoginResponse(null, null, null, "INVALID_FIREBASE_TOKEN"));
+        }
         User user = userService.getOrCreateUser(firebaseToken);
 
         LoginResponse response = new LoginResponse(
